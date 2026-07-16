@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Archivo Poético — curado por Mijail Lamas</title>
+<meta name="description" content="Biblioteca digital abierta y gratuita de poesía. Consulta el catálogo por autor, tema o colección." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="stamp-mark" aria-hidden="true">AP</span>
+      <div>
+        <h1 class="site-title">archivo poético</h1>
+        <p class="site-subtitle">curado por Mijail Lamas</p>
+      </div>
+    </div>
+    <p class="header-meta" id="header-meta"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="sr-only">Catálogo</h2>
+
+  <div class="controls">
+    <input type="search" id="search-input" placeholder="Buscar por título, autor o tema" aria-label="Buscar en el catálogo" />
+    <select id="tema-select" aria-label="Filtrar por tema"></select>
+    <select id="coleccion-select" aria-label="Filtrar por colección"></select>
+  </div>
+  <p class="result-count" id="result-count"></p>
+
+  <section class="catalog" id="catalog" aria-live="polite"></section>
+  <p class="empty-state" id="empty-state">No se encontraron obras con ese criterio.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    biblioteca digital de acceso abierto y sin fines de lucro · las obras se publican verificando su estatus de derechos
+  </div>
+</footer>
+
+<script src="assets/books.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  document.getElementById('header-meta').textContent = BOOKS.length + (BOOKS.length === 1 ? ' obra' : ' obras');
+</script>
+</body>
+</html>
